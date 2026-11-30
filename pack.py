@@ -405,11 +405,11 @@ def build(progress=None):
 
     head = [f"# PACK · as of {as_of} (oldest source) · {PACK_VERSION} · "
             f"{'COMPLETE' if complete else 'PARTIAL'}", ""]
+    # stamps, not ages: an age changes every run and would produce a commit an hour for no new data
     src_line = []
     for s in secs:
-        st, a = status_of(s)
-        age_txt = f"{a:.1f}h" if a is not None else "unstamped"
-        src_line.append(f"{s['id']} {age_txt} {st}")
+        st, _ = status_of(s)
+        src_line.append(f"{s['id']} {s['stamp'] or 'unstamped'} {st}")
     head += ["## SOURCES", "- " + " · ".join(src_line), ""]
 
     fl = flags(secs)

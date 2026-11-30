@@ -18,7 +18,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30T01:04Z (oldest source) · monocle v1 · COMPLETE
 
 ## SOURCES
-- cycle 0.6h OK · tactical 3.8h OK · regime 0.3h OK
+- cycle 2026-11-30 OK · tactical 2026-11-30T01:04:39Z OK · regime 2026-11-30 04:36:55 UTC OK
 
 ## FLAGS
 - OnChainLab MVRV excluded — stale (2026-10-16)
