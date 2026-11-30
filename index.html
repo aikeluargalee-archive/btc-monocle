@@ -20,7 +20,12 @@
   .chip b{color:var(--fg);font-weight:600}
   .chip.ok{border-color:#1e4a37}
   .chip.warn{border-color:#4a3a1e;color:var(--warn)}
-  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 16px}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 8px}
+  .check{font-size:12px;color:var(--dim);margin:0 0 14px;min-height:16px}
+  .check b{color:var(--fg);font-weight:600}
+  .check.changed b{color:var(--ok)}
+  pre.flash{animation:fl .7s ease-out}
+  @keyframes fl{from{box-shadow:0 0 0 2px #24303b inset}to{box-shadow:none}}
   button{font:inherit;font-size:14px;padding:9px 16px;border-radius:10px;cursor:pointer;
          border:1px solid var(--line);color:var(--fg);background:var(--card)}
   button.primary{background:#24303b;border-color:#3a4c5c}
@@ -44,12 +49,15 @@
     <button class="primary" id="copy">Copy Pack</button>
     <button id="refresh">Refresh</button>
   </div>
-  <p class="note">Prompt first, data second, nothing else. No verdicts here — paste the pack into your AI.</p>
+  <p class="check" id="check"></p>
+  <p class="note">Prompt first, data second, nothing else. No verdicts here — paste the pack into your AI.
+  The pack itself rebuilds hourly at :07 UTC; Refresh only re-reads whatever is published.</p>
   <pre id="body" class="err">loading pack…</pre>
 </div>
 <script>
 const $ = id => document.getElementById(id);
 let RAW = "";
+let LAST_AT = null;
 
 function chip(s){
   const cls = s.status === "OK" ? "ok" : (s.status === "STALE" || s.status === "PARTIAL") ? "warn" : "";
@@ -57,14 +65,26 @@ function chip(s){
   return `<span class="chip ${cls}"><b>${s.id}</b> ${age} ${s.status}</span>`;
 }
 
+function stamp(){
+  const d = new Date();
+  return d.toTimeString().slice(0,8) + " local";
+}
+
 async function load(bust){
+  const btn = $("refresh");
+  const t0 = performance.now();
+  if (bust){ btn.disabled = true; btn.textContent = "Refreshing…"; }
   try{
     const q = bust ? "?t=" + Date.now() : "";
     const md = await fetch("pack.md" + q, {cache:"no-store"});
     const js = await fetch("pack.json" + q, {cache:"no-store"});
     if(!md.ok || !js.ok) throw new Error("pack not built yet");
-    RAW = await md.text();
+    const text = await md.text();
     const meta = await js.json();
+    const ms = Math.round(performance.now() - t0);
+    const changed = RAW && text !== RAW ? text.length - RAW.length : (RAW ? 0 : null);
+    RAW = text;
+
     $("asof").textContent = "as of " + meta.as_of + " (oldest source) · " + (meta.prompt_version || "");
     const b = $("state");
     b.textContent = meta.complete ? "COMPLETE" : "PARTIAL";
@@ -73,12 +93,26 @@ async function load(bust){
     $("body").textContent = RAW;
     $("body").className = "";
     $("copy").disabled = false;
+
+    const c = $("check");
+    let msg = `checked <b>${stamp()}</b> · ${ms} ms · ${RAW.length.toLocaleString()} chars`;
+    if (changed === null) msg += " · first load";
+    else if (changed === 0) msg += ` · unchanged since ${LAST_AT}`;
+    else msg += ` · <span>changed: ${changed > 0 ? "+" : ""}${changed} chars</span>`;
+    c.className = "check" + (changed > 0 ? " changed" : "");
+    c.innerHTML = msg;
+    LAST_AT = stamp();
+
+    if (bust){ $("body").classList.remove("flash"); void $("body").offsetWidth; $("body").classList.add("flash"); }
   }catch(e){
     $("asof").textContent = "no pack";
     $("state").textContent = "";
     $("body").textContent = "Could not load pack.md — " + e.message + "\nThe build may not have run yet.";
     $("body").className = "err";
     $("copy").disabled = true;
+    $("check").textContent = `checked ${stamp()} · FAILED: ${e.message}`;
+  }finally{
+    if (bust){ btn.disabled = false; btn.textContent = "Refresh"; }
   }
 }
 
@@ -97,6 +131,7 @@ $("copy").onclick = async () => {
   }
 };
 load(false);
+setInterval(() => load(false), 300000);   // silent re-check every 5 minutes; the clock above always moves
 </script>
 </body>
 </html>
