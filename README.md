@@ -49,6 +49,18 @@ python pack.py --section cycle     # inspect one source
 
 No dependencies. Python 3.11+.
 
+## Time convention
+
+Every date-time MONOCLE prints carries **UTC and SGT** — the prompt version line (built stamp), the pack as-of line,
+each source stamp, and the page clock. `{BUILT}` in `prompt.md` is replaced at build time with
+`YYYY-MM-DD HH:MM:SS UTC / HH:MM:SS SGT`.
+
+## Refresh
+
+The **Refresh** button opens the GitHub build workflow in a new tab and then re-reads the published pack. A page
+cannot trigger a rebuild without a token, so the workflow page is where the rebuild actually happens; the page also
+re-checks itself every five minutes and always prints the clock of its last read.
+
 ## Freshness rule
 
 The as-of stamp at the top is the **oldest** of the three sources, because a pack is only as fresh as its weakest

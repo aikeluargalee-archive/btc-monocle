@@ -14,7 +14,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 CYCLE_URL = "https://aikeluargalee-tech.github.io/btc-onchain-dashboard/data.json"
 TACTICAL_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/Metric33/"
@@ -38,6 +38,16 @@ def fetch_json(url):
 
 def now_utc():
     return datetime.now(timezone.utc)
+
+
+def dual(dt=None, stamp_str=None):
+    """Every date-time this project prints carries UTC and SGT. Wilee's standing rule, 2026-11-30."""
+    if dt is None:
+        dt = parse_stamp(stamp_str) if stamp_str else None
+    if dt is None:
+        return str(stamp_str) if stamp_str else "unstamped"
+    sgt = dt + timedelta(hours=8)
+    return f"{dt.strftime('%Y-%m-%d %H:%M:%S')} UTC / {sgt.strftime('%H:%M:%S')} SGT"
 
 
 def parse_stamp(s):
@@ -400,8 +410,8 @@ def build(progress=None):
     complete = all(section_age(s) is not None for s in secs) and not any(
         "UNAVAILABLE — fetch failed" in l for s in secs for l in s["lines"])
     oldest = max(ages) if ages else None
-    as_of = now_utc().strftime("%Y-%m-%dT%H:%MZ") if oldest is None else \
-        (now_utc() - __import__("datetime").timedelta(hours=oldest)).strftime("%Y-%m-%dT%H:%MZ")
+    oldest_dt = (now_utc() - timedelta(hours=oldest)) if oldest is not None else None
+    as_of = dual(oldest_dt) if oldest_dt else dual(now_utc())
 
     head = [f"# PACK · as of {as_of} (oldest source) · {PACK_VERSION} · "
             f"{'COMPLETE' if complete else 'PARTIAL'}", ""]
@@ -409,7 +419,7 @@ def build(progress=None):
     src_line = []
     for s in secs:
         st, _ = status_of(s)
-        src_line.append(f"{s['id']} {s['stamp'] or 'unstamped'} {st}")
+        src_line.append(f"{s['id']} {dual(s['dt']) if s['dt'] else (s['stamp'] or 'unstamped')} {st}")
     head += ["## SOURCES", "- " + " · ".join(src_line), ""]
 
     fl = flags(secs)

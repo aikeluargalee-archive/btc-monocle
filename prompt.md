@@ -1,4 +1,4 @@
-prompt v1.1 · 2026-11-30 · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.1 · built {BUILT} · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 

@@ -47,11 +47,12 @@
   <div class="strip" id="strip"></div>
   <div class="actions">
     <button class="primary" id="copy">Copy Pack</button>
-    <button id="refresh">Refresh</button>
+    <button id="refresh" title="Open the build workflow, then re-read the pack">Refresh ⇢ rebuild</button>
   </div>
   <p class="check" id="check"></p>
   <p class="note">Prompt first, data second, nothing else. No verdicts here — paste the pack into your AI.
-  The pack itself rebuilds hourly at :07 UTC; Refresh only re-reads whatever is published.</p>
+  <b>Refresh</b> opens the GitHub build workflow in a new tab — run it there, then this page re-reads.
+  The pack also rebuilds itself hourly at :07 UTC.</p>
   <pre id="body" class="err">loading pack…</pre>
 </div>
 <script>
@@ -65,9 +66,14 @@ function chip(s){
   return `<span class="chip ${cls}"><b>${s.id}</b> ${age} ${s.status}</span>`;
 }
 
+const WORKFLOW = "https://github.com/aikeluargalee-tech/btc-monocle/actions/workflows/build.yml";
+
 function stamp(){
+  // every time this page prints carries UTC and SGT — Wilee's standing rule
   const d = new Date();
-  return d.toTimeString().slice(0,8) + " local";
+  const utc = d.toISOString().slice(11,19);
+  const sgt = new Date(d.getTime() + 8*3600*1000).toISOString().slice(11,19);
+  return utc + " UTC / " + sgt + " SGT";
 }
 
 async function load(bust){
@@ -85,7 +91,8 @@ async function load(bust){
     const changed = RAW && text !== RAW ? text.length - RAW.length : (RAW ? 0 : null);
     RAW = text;
 
-    $("asof").textContent = "as of " + meta.as_of + " (oldest source) · " + (meta.prompt_version || "");
+    $("asof").textContent = "as of " + meta.as_of + " (oldest source) · " + (meta.prompt_version || "") +
+      (meta.built ? " · built " + meta.built : "");
     const b = $("state");
     b.textContent = meta.complete ? "COMPLETE" : "PARTIAL";
     b.className = "badge " + (meta.complete ? "complete" : "partial");
@@ -116,7 +123,12 @@ async function load(bust){
   }
 }
 
-$("refresh").onclick = () => load(true);
+$("refresh").onclick = () => {
+  // a rebuild needs GitHub auth, so the button opens the workflow; then it re-reads whatever is published
+  window.open(WORKFLOW, "_blank", "noopener");
+  $("check").innerHTML = "opened the build workflow — press <b>Run workflow</b> there, then this page re-reads in a moment";
+  setTimeout(() => load(true), 2500);
+};
 $("copy").onclick = async () => {
   try{
     await navigator.clipboard.writeText(RAW);

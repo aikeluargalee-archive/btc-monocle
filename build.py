@@ -26,8 +26,11 @@ def main():
         return 2
 
     md_body, meta = pack.build(progress=lambda m: print(f"  {m}", file=sys.stderr))
+    built = pack.dual(pack.now_utc())
+    prompt = prompt.replace("{BUILT}", built)
     md = prompt + "\n\n---\n\n" + md_body
     meta["prompt_version"] = first.split("·")[0].strip()
+    meta["built"] = built
 
     data_lines = sum(len(s["lines"]) for s in meta["sections"])
     print(f"  {meta['prompt_version']} · {meta['as_of']} · "

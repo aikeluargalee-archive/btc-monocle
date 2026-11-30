@@ -1,4 +1,4 @@
-prompt v1.1 · 2026-11-30 · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.1 · built 2026-11-30 05:16:08 UTC / 13:16:08 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
@@ -15,10 +15,10 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 
 ---
 
-# PACK · as of 2026-11-30T01:04Z (oldest source) · monocle v1 · COMPLETE
+# PACK · as of 2026-11-30 01:04:39 UTC / 09:04:39 SGT (oldest source) · monocle v1 · COMPLETE
 
 ## SOURCES
-- cycle 2026-11-30 OK · tactical 2026-11-30T01:04:39Z OK · regime 2026-11-30 04:36:55 UTC OK
+- cycle 2026-11-30 04:15:00 UTC / 12:15:00 SGT OK · tactical 2026-11-30 01:04:39 UTC / 09:04:39 SGT OK · regime 2026-11-30 04:36:55 UTC / 12:36:55 SGT OK
 
 ## FLAGS
 - OnChainLab MVRV excluded — stale (2026-10-16)
