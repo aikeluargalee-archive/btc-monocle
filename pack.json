@@ -5,7 +5,7 @@
     {
       "id": "cycle",
       "stamp": "2026-11-30",
-      "age_h": 2.0125611566666666,
+      "age_h": 5.950506176666667,
       "status": "OK",
       "lines": [
         "- MVRV ratio: 1.140 (as of 2026-11-30)",
@@ -41,8 +41,8 @@
     {
       "id": "tactical",
       "stamp": "2026-11-30T01:04:39Z",
-      "age_h": 5.185061158888889,
-      "status": "OK",
+      "age_h": 9.123006178611112,
+      "status": "STALE",
       "lines": [
         "- Spot: Binance 60,102.02 · Coinbase 60,025.40 · OKX 60,096.10",
         "- Closed 1D close: 60,013.02",
@@ -69,22 +69,22 @@
     },
     {
       "id": "regime",
-      "stamp": "2026-11-30 04:36:55 UTC",
-      "age_h": 1.6472833827777777,
+      "stamp": "2026-11-30 08:48:53 UTC",
+      "age_h": 1.385783957777778,
       "status": "OK",
       "lines": [
-        "- Binance spot/perp: $60,316.01 / $60,279.90",
-        "- Coinbase premium: -95.3$ (-0.158%, Z=-1.79)",
-        "- CVD 4h/24h: 4h:+279.7/-731.6 | 24h:+370.9/-431.9 BTC",
-        "- L2 depth / OBI: 1%:0.32x · 2%:0.40x · Spr:0.0017bps · OBI:-51.1%",
-        "- Cross-exchange OI & funding: 165,930 BTC ($9.99B) · F:+0.0083% [BN+BYB+OKX 3/3]",
-        "- Funding 8h/ann/90d pct: +0.0090% (+9.9%/yr) · 90D Pct:52.6%",
-        "- Options IV & 25d skew: F:52.9% · B:47.1% · 25dSk:+6.1%",
+        "- Binance spot/perp: $59,591.95 / $59,559.90",
+        "- Coinbase premium: -62.7$ (-0.105%, Z=+1.61)",
+        "- CVD 4h/24h: 4h:+127.0/-904.0 | 24h:+844.4/-47.5 BTC",
+        "- L2 depth / OBI: 1%:1.49x · 2%:2.10x · Spr:0.0017bps · OBI:+19.7%",
+        "- Cross-exchange OI & funding: 166,451 BTC ($9.90B) · F:+0.0019% [BN+BYB+OKX 3/3]",
+        "- Funding 8h/ann/90d pct: +0.0023% (+2.5%/yr) · 90D Pct:58.9%",
+        "- Options IV & 25d skew: F:53.1% · B:47.2% · 25dSk:+6.6%",
         "- US spot ETF flow: 1D:-$389.0M | 3D:-$1.07B | 5D:-$2.31B",
         "- Exchange netflow 24h: Net:-1,345.3 BTC (-$80.3M) | In:8,580 Out:9,926",
-        "- Stablecoin net issuance: 7D:-0.51B · 30D:-9.02B",
+        "- Stablecoin net issuance: 7D:-0.53B · 30D:-9.04B",
         "- Macro event caution: CLEAR (>24h / NONE)",
-        "- Closed 4H structure: UPTREND (HH/HL)"
+        "- Closed 4H structure: MIXED (HH/LL)"
       ]
     }
   ],
@@ -93,13 +93,14 @@
     "- Adjusted NVT excluded — see disputed note",
     "- LTH SOPR — direction only, not comparable",
     "- Macro (FRED) block is empty in the on-chain source — macro conditions are UNAVAILABLE",
+    "- tactical: STALE — 9.1h old (tolerance 6.0h)",
     "- Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close"
   ],
   "comparability": [
-    "- Spot price: AGREE — spread 0.57% · Binance 60,102.02 · Coinbase 60,025.40 · OKX 60,096.10 · Binance(regime) 60,316.01 · on-chain 60,369.27",
+    "- Spot price: CONFLICT — spread 1.30% · Binance 60,102.02 · Coinbase 60,025.40 · OKX 60,096.10 · Binance(regime) 59,591.95 · on-chain 60,369.27",
     "- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$389.0M | 3D:-$1.07B | 5D:-$2.31B]",
     "- Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average."
   ],
   "prompt_version": "prompt v1.1",
-  "built": "2026-11-30 06:15:45 UTC / 14:15:45 SGT"
+  "built": "2026-11-30 10:12:01 UTC / 18:12:01 SGT"
 }
