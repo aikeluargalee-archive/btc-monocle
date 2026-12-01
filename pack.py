@@ -22,7 +22,7 @@ TACTICAL_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/Metric33/"
 REGIME_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/btc-swing-engine/"
               "main/docs/btc_data_hub_latest.md")
 
-PACK_VERSION = "monocle v1.1"
+PACK_VERSION = "monocle v1.2"
 TOLERANCE_H = {"cycle": 26.0, "tactical": 6.0, "regime": 6.0}
 UA = {"User-Agent": "monocle/1.0 (+btc-monocle)"}
 

@@ -1,13 +1,22 @@
-prompt v1.1 · built 2026-12-01 10:03:04 UTC / 18:03:04 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.2 · built 2026-12-01 10:23:26 UTC / 18:23:26 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
+## Self-directed, methodology-agnostic analysis
+
+You independently determine how best to investigate, interpret and analyse the information below; no methodology, framework or sequence is prescribed. Use your own judgement on the supplied data. Standardise the data, never the thinking. The objective is prescribed; the thinking is yours.
+
+- Work only from this pack. Do not fetch, browse or recall outside prices, flows or news; if something is missing, say so in section 7 rather than filling it.
+- The eight sections below are the required output shape, not a method. Choose your own reasoning inside them.
+- Respect the Flags: stale, partial or disputed data must lower your stated confidence.
+
+## What to do with this snapshot
+
 Produce an independent, intellectually honest, and sceptical assessment of Bitcoin's market conditions from the snapshot below (covering on-chain, price/market structure, derivatives, liquidity, and macro where available).
-- Use independent judgement; do not force a predetermined framework or bullish/bearish conclusion, and do not manufacture a narrative if evidence is mixed or insufficient.
 - Distinguish direct data observations from interpretations/hypotheses, and separate short-term, intermediate-term, and longer-term structure.
-- Respect the Flags, timestamps, and provisional bar status below; assess data quality, freshness, and comparability before relying on any metric, and treat "-" or omitted feeds as unavailable (not zero).
-- Prioritise evidence by relevance/reliability, examine cross-domain relationships and contradictions, consider alternative explanations, and explicitly state what material evidence is missing (e.g., ETF flows, exchange reserves, order flow, liquidations).
-- Calibrate your confidence for major conclusions with supporting/weakening evidence, and do not force a trading recommendation.
+- Respect the timestamps and provisional bar status below; treat "-" or omitted feeds as unavailable (not zero).
+- Prioritise evidence by relevance and reliability, examine cross-domain relationships and contradictions, consider alternative explanations, and state explicitly what material evidence is missing (exchange reserves, order flow, liquidation depth, anything the pack omits).
+- Calibrate your confidence for major conclusions with supporting and weakening evidence, and do not force a trading recommendation.
 
 Address: (1) what is actually happening, (2) what on-chain data suggests about investor behaviour/valuation, (3) what price structure reveals about the regime, (4) what derivatives positioning and liquidity/macro conditions suggest, (5) where domains confirm or contradict each other, (6) the most plausible explanation and credible alternatives, (7) missing evidence, and (8) calibrated confidence + regime outlook (short/intermediate/long-term).
 
@@ -15,7 +24,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 
 ---
 
-# PACK · as of 2026-11-30 18:28:00 UTC / 02:28:00 SGT (oldest source) · monocle v1.1 · PARTIAL
+# PACK · as of 2026-11-30 18:28:00 UTC / 02:28:00 SGT (oldest source) · monocle v1.2 · PARTIAL
 
 ## SOURCES
 - cycle 2026-11-30 18:28:00 UTC / 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT STALE · regime 2026-12-01 09:52:08 UTC / 17:52:08 SGT OK
@@ -26,7 +35,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - LTH SOPR — direction only, not comparable
 - SOURCE_DRIFT — tactical is 9.9h behind regime (2026-11-30 23:59:59 UTC / 07:59:59 SGT vs 2026-12-01 09:52:08 UTC / 17:52:08 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.
 - Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead
-- tactical: STALE — 10.1h old (tolerance 6.0h)
+- tactical: STALE — 10.4h old (tolerance 6.0h)
 - Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close
 
 ## 1 CYCLE · on-chain · daily

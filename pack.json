@@ -5,7 +5,7 @@
     {
       "id": "cycle",
       "stamp": "2026-11-30",
-      "age_h": 15.584585423055556,
+      "age_h": 15.923911795,
       "status": "OK",
       "lines": [
         "- MVRV ratio: 1.113 (as of 2026-11-30)",
@@ -41,7 +41,7 @@
     {
       "id": "tactical",
       "stamp": "2026-11-30T23:59:59Z",
-      "age_h": 10.051529868611112,
+      "age_h": 10.390856240555555,
       "status": "STALE",
       "lines": [
         "- Spot: Binance 59,612.76 · Coinbase 59,539.46 · OKX 59,616.20",
@@ -72,7 +72,7 @@
     {
       "id": "regime",
       "stamp": "2026-12-01 09:52:08 UTC",
-      "age_h": 0.1823632025,
+      "age_h": 0.5216895747222222,
       "status": "OK",
       "lines": [
         "- artifact stamps: hub 2026-12-01 09:52:08 UTC · dd 2026-12-01 09:52:08 UTC",
@@ -109,7 +109,7 @@
     "- LTH SOPR — direction only, not comparable",
     "- SOURCE_DRIFT — tactical is 9.9h behind regime (2026-11-30 23:59:59 UTC / 07:59:59 SGT vs 2026-12-01 09:52:08 UTC / 17:52:08 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.",
     "- Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead",
-    "- tactical: STALE — 10.1h old (tolerance 6.0h)",
+    "- tactical: STALE — 10.4h old (tolerance 6.0h)",
     "- Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close"
   ],
   "comparability": [
@@ -118,6 +118,6 @@
     "- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$423.5M | 3D:-$1.27B | 5D:-$2.07B]",
     "- Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average."
   ],
-  "prompt_version": "prompt v1.1",
-  "built": "2026-12-01 10:03:04 UTC / 18:03:04 SGT"
+  "prompt_version": "prompt v1.2",
+  "built": "2026-12-01 10:23:26 UTC / 18:23:26 SGT"
 }
