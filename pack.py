@@ -47,7 +47,8 @@ def dual(dt=None, stamp_str=None):
     if dt is None:
         return str(stamp_str) if stamp_str else "unstamped"
     sgt = dt + timedelta(hours=8)
-    return f"{dt.strftime('%Y-%m-%d %H:%M:%S')} UTC / {sgt.strftime('%H:%M:%S')} SGT"
+    # both sides carry a date: after 16:00 UTC the SGT day is already tomorrow, and a bare time would lie
+    return (f"{dt.strftime('%Y-%m-%d %H:%M:%S')} UTC / {sgt.strftime('%Y-%m-%d %H:%M:%S')} SGT")
 
 
 def parse_stamp(s):

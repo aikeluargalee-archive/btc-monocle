@@ -71,9 +71,9 @@ const WORKFLOW = "https://github.com/aikeluargalee-tech/btc-monocle/actions/work
 function stamp(){
   // every time this page prints carries UTC and SGT — Wilee's standing rule
   const d = new Date();
-  const utc = d.toISOString().slice(11,19);
-  const sgt = new Date(d.getTime() + 8*3600*1000).toISOString().slice(11,19);
-  return utc + " UTC / " + sgt + " SGT";
+  const f = x => x.toISOString().slice(0,19).replace("T"," ");
+  const sgt = new Date(d.getTime() + 8*3600*1000);
+  return f(d) + " UTC / " + f(sgt) + " SGT";
 }
 
 async function load(bust){

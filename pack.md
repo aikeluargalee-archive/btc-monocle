@@ -1,4 +1,4 @@
-prompt v1.2 · built 2026-12-01 10:23:50 UTC / 18:23:50 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.2 · built 2026-12-01 10:27:38 UTC / 2026-12-01 18:27:38 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
@@ -24,18 +24,18 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 
 ---
 
-# PACK · as of 2026-11-30 18:28:00 UTC / 02:28:00 SGT (oldest source) · monocle v1.2 · PARTIAL
+# PACK · as of 2026-11-30 18:28:00 UTC / 2026-12-01 02:28:00 SGT (oldest source) · monocle v1.2 · PARTIAL
 
 ## SOURCES
-- cycle 2026-11-30 18:28:00 UTC / 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT STALE · regime 2026-12-01 09:52:08 UTC / 17:52:08 SGT OK
+- cycle 2026-11-30 18:28:00 UTC / 2026-12-01 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 2026-12-01 07:59:59 SGT STALE · regime 2026-12-01 09:52:08 UTC / 2026-12-01 17:52:08 SGT OK
 
 ## FLAGS
 - OnChainLab MVRV excluded — stale (2026-10-16)
 - Adjusted NVT excluded — see disputed note
 - LTH SOPR — direction only, not comparable
-- SOURCE_DRIFT — tactical is 9.9h behind regime (2026-11-30 23:59:59 UTC / 07:59:59 SGT vs 2026-12-01 09:52:08 UTC / 17:52:08 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.
+- SOURCE_DRIFT — tactical is 9.9h behind regime (2026-11-30 23:59:59 UTC / 2026-12-01 07:59:59 SGT vs 2026-12-01 09:52:08 UTC / 2026-12-01 17:52:08 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.
 - Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead
-- tactical: STALE — 10.4h old (tolerance 6.0h)
+- tactical: STALE — 10.5h old (tolerance 6.0h)
 - Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close
 
 ## 1 CYCLE · on-chain · daily
@@ -121,7 +121,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - Gate 0 route: MACRO_DOWNTREND_DISTRIBUTION · cond A/B YES/YES · 4H DOWNTREND (LH/LL) · YES (BOS Down < $58,237.00 (11-30 16:00))
 
 ## COMPARABILITY
-- Spot price: NOT COMPARABLE — tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT vs regime 2026-12-01 09:52:08 UTC / 17:52:08 SGT (9.9h apart). Any spread below is time, not disagreement.
-- On-chain price 58,882.61: NOT COMPARABLE — daily series (2026-11-30 18:28:00 UTC / 02:28:00 SGT) against intraday spot. Never read the gap as a premium.
+- Spot price: NOT COMPARABLE — tactical 2026-11-30 23:59:59 UTC / 2026-12-01 07:59:59 SGT vs regime 2026-12-01 09:52:08 UTC / 2026-12-01 17:52:08 SGT (9.9h apart). Any spread below is time, not disagreement.
+- On-chain price 58,882.61: NOT COMPARABLE — daily series (2026-11-30 18:28:00 UTC / 2026-12-01 02:28:00 SGT) against intraday spot. Never read the gap as a premium.
 - ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$423.5M | 3D:-$1.27B | 5D:-$2.07B]
 - Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average.
