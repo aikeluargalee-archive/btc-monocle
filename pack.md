@@ -1,4 +1,4 @@
-prompt v1.2 · built 2026-12-01 10:24:10 UTC / 18:24:10 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.2 · built 2026-12-01 10:27:56 UTC / 18:27:56 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
@@ -35,7 +35,7 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - LTH SOPR — direction only, not comparable
 - SOURCE_DRIFT — tactical is 9.9h behind regime (2026-11-30 23:59:59 UTC / 07:59:59 SGT vs 2026-12-01 09:52:08 UTC / 17:52:08 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.
 - Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead
-- tactical: STALE — 10.4h old (tolerance 6.0h)
+- tactical: STALE — 10.5h old (tolerance 6.0h)
 - Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close
 
 ## 1 CYCLE · on-chain · daily
