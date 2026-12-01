@@ -22,7 +22,7 @@ TACTICAL_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/Metric33/"
 REGIME_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/btc-swing-engine/"
               "main/docs/btc_data_hub_latest.md")
 
-PACK_VERSION = "monocle v1"
+PACK_VERSION = "monocle v1.1"
 TOLERANCE_H = {"cycle": 26.0, "tactical": 6.0, "regime": 6.0}
 UA = {"User-Agent": "monocle/1.0 (+btc-monocle)"}
 
@@ -213,7 +213,8 @@ def build_tactical():
 
     # row-level context that is not in the metrics dict
     import re as _re
-    wanted = ("funding", "open interest", "oi ", "liquidat", "etf", "coinbase premium", "taker")
+    wanted = ("funding", "open interest", "oi ", "liquidat", "etf", "coinbase premium", "taker",
+              "next levels", "liq key levels")
     for row in d.get("rows") or []:
         low = str(row).lower()
         if any(w in low for w in wanted):
@@ -226,6 +227,27 @@ def build_tactical():
 
 
 # ---------------------------------------------------------------- regime
+
+DD_URL = ("https://raw.githubusercontent.com/aikeluargalee-tech/btc-swing-engine/"
+          "main/docs/dd_latest.json")
+
+# The on-chain dashboard's FRED block is empty, but the swing hub carries the same macro series in
+# panel 5. Reading it there is what stops MACRO being UNAVAILABLE in the pack.
+MACRO_ROWS = [
+    ("DXY / US 10Y", "dxy / us 10y"),
+    ("Real yield / BEI", "tips real"),
+    ("S&P 500 / Nasdaq", "s&p 500"),
+    ("VIX / Brent", "vix / brent"),
+    ("BTC-SPX corr 20D/60D", "btc-spx corr"),
+    ("Fear&Greed / BTC dominance", "fear & greed"),
+    ("SOFR / ON RRP", "sofr"),
+    ("Credit HYG/LQD 5D", "credit spread"),
+]
+
+QUANT_ROWS = [
+    ("Rough path A_SP / MM", "rough path"),
+    ("Hurst / Kalman / FracDiff", "hurst"),
+]
 
 REGIME_WANTED = [
     ("Binance Spot / Perp", "Binance spot/perp"),
@@ -304,9 +326,54 @@ def build_regime():
             missing.append(label)
             lines.append(f"- {label}: UNAVAILABLE — row not matched")
     coverage = next((v for k, v in rows.items() if "Coverage" in k), None)
+
+    # ---- macro, quant and the Gate 0 route come from the same repo's structured artifact.
+    dd_stamp, dd_dt = None, None
+    try:
+        dd = fetch_json(DD_URL)
+        dd_stamp = dd.get("retrieval_utc")
+        dd_dt = parse_stamp(dd_stamp)
+
+        def panel(frag):
+            for k, v in (dd.get("panels") or {}).items():
+                if frag in k.lower():
+                    return v
+            return None
+
+        def row_of(pn, needle):
+            for r in (pn or {}).get("rows", []):
+                if needle in str(r.get("label", "")).lower():
+                    return r
+            return None
+
+        p5, p6 = panel("macro"), panel("quant")
+        lines.append("- macro (swing hub §5):")
+        for label, needle in MACRO_ROWS:
+            r = row_of(p5, needle)
+            if r:
+                bad = "" if str(r.get("status", "OK")).upper() == "OK" else f" [{r.get('status')}]"
+                lines.append(f"- {label}: {r.get('value')}{bad}")
+            else:
+                missing.append(label)
+                lines.append(f"- {label}: UNAVAILABLE — row not matched")
+        for label, needle in QUANT_ROWS:
+            r = row_of(p6, needle)
+            if r:
+                lines.append(f"- {label}: {r.get('value')}")
+            else:
+                missing.append(label)
+                lines.append(f"- {label}: UNAVAILABLE — row not matched")
+        veto = dd.get("section_0_veto") or {}
+        if veto.get("active_route"):
+            lines.append(f"- Gate 0 route: {veto.get('active_route')} · cond A/B {veto.get('cond_a')}/"
+                         f"{veto.get('cond_b')} · 4H {veto.get('struct_4h_str')} · {veto.get('bos_4h_str')}")
+        lines.insert(0, f"- artifact stamps: hub {stamp or 'unstamped'} · dd {dd_stamp or 'unstamped'}")
+    except Exception as e:
+        lines.append(f"- macro / quant / gate: UNAVAILABLE — {type(e).__name__}")
+
     return {"id": "regime", "title": "3 REGIME · swing hub · 4H", "stamp": stamp, "dt": dt,
             "lines": lines, "source_status": "", "extra_flags": [], "macro_empty": False,
-            "row_misses": missing, "coverage": coverage}
+            "row_misses": missing, "coverage": coverage, "dd_stamp": dd_stamp, "dd_dt": dd_dt}
 
 
 # ---------------------------------------------------------------- assembly
@@ -348,16 +415,26 @@ def comparability(secs):
                 vals["Binance(regime)"] = float(v)
             except ValueError:
                 pass
-    cyc_price = next((float(l.split(":")[1].split()[0].replace(",", "")) for l in cyc["lines"]
-                      if l.startswith("- BTC price USD:")), None)
-    if cyc_price:
-        vals["on-chain"] = cyc_price
-    if len(vals) >= 2:
+    # A price comparison is only valid if both prices were taken at roughly the same moment.
+    # A 5h gap between feeds manufactures a "conflict" that is just time passing.
+    gap_hr = None
+    if tac["dt"] and reg["dt"]:
+        gap_hr = abs((tac["dt"] - reg["dt"]).total_seconds()) / 3600
+    if gap_hr is not None and gap_hr > 1.0:
+        out.append(f"- Spot price: NOT COMPARABLE — tactical {dual(tac['dt'])} vs regime {dual(reg['dt'])} "
+                   f"({gap_hr:.1f}h apart). Any spread below is time, not disagreement.")
+    elif len(vals) >= 2:
         lo, hi = min(vals.values()), max(vals.values())
         spread = (hi - lo) / lo * 100
         word = "CONFLICT" if spread > 1.0 else "AGREE"
         detail = " · ".join(f"{k} {v:,.2f}" for k, v in vals.items())
-        out.append(f"- Spot price: {word} — spread {spread:.2f}% · {detail}")
+        out.append(f"- Spot price: {word} — spread {spread:.2f}% · same session · {detail}")
+
+    cyc_price = next((float(l.split(":")[1].split()[0].replace(",", "")) for l in cyc["lines"]
+                      if l.startswith("- BTC price USD:")), None)
+    if cyc_price:
+        out.append(f"- On-chain price {cyc_price:,.2f}: NOT COMPARABLE — daily series "
+                   f"({dual(cyc['dt'])}) against intraday spot. Never read the gap as a premium.")
 
     # ETF flow: different windows -> NOT COMPARABLE
     tac_etf = next((l for l in tac["lines"] if "etf" in l.lower()), None)
@@ -379,8 +456,17 @@ def flags(secs):
         for f in s.get("extra_flags") or []:
             if f:
                 out.append(f"- {f}")
+    tac = next((s for s in secs if s["id"] == "tactical"), None)
+    reg = next((s for s in secs if s["id"] == "regime"), None)
+    if tac and reg and tac["dt"] and reg["dt"]:
+        gap = abs((tac["dt"] - reg["dt"]).total_seconds()) / 3600
+        if gap > 1.5:
+            older, newer = (tac, reg) if tac["dt"] < reg["dt"] else (reg, tac)
+            out.append(f"- SOURCE_DRIFT — {older['id']} is {gap:.1f}h behind {newer['id']} "
+                       f"({dual(older['dt'])} vs {dual(newer['dt'])}). Cross-section comparisons over 1h are void; "
+                       f"read structure from the newer feed only.")
     if any(s.get("macro_empty") for s in secs):
-        out.append("- Macro (FRED) block is empty in the on-chain source — macro conditions are UNAVAILABLE")
+        out.append("- Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead")
     for s in secs:
         st, a = status_of(s)
         if st == "STALE":
@@ -407,8 +493,9 @@ def build(progress=None):
             progress(f"{secs[-1]['id']} built ({len(secs[-1]['lines'])} lines)")
 
     ages = [section_age(s) for s in secs if section_age(s) is not None]
-    complete = all(section_age(s) is not None for s in secs) and not any(
-        "UNAVAILABLE — fetch failed" in l for s in secs for l in s["lines"])
+    # COMPLETE means every section is present AND inside its freshness tolerance. A 10h-old tactical
+    # feed under a COMPLETE badge is the kind of quiet lie this pack exists to prevent.
+    complete = all(status_of(s)[0] == "OK" for s in secs)
     oldest = max(ages) if ages else None
     oldest_dt = (now_utc() - timedelta(hours=oldest)) if oldest is not None else None
     as_of = dual(oldest_dt) if oldest_dt else dual(now_utc())
