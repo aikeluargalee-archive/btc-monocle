@@ -1,4 +1,4 @@
-prompt v1.1 · built 2026-11-30 16:48:59 UTC / 00:48:59 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.1 · built 2026-12-01 07:41:08 UTC / 15:41:08 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
@@ -15,86 +15,87 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 
 ---
 
-# PACK · as of 2026-11-30 04:15:00 UTC / 12:15:00 SGT (oldest source) · monocle v1 · COMPLETE
+# PACK · as of 2026-11-30 18:28:00 UTC / 02:28:00 SGT (oldest source) · monocle v1 · COMPLETE
 
 ## SOURCES
-- cycle 2026-11-30 04:15:00 UTC / 12:15:00 SGT OK · tactical 2026-11-30 11:00:07 UTC / 19:00:07 SGT OK · regime 2026-11-30 15:50:10 UTC / 23:50:10 SGT OK
+- cycle 2026-11-30 18:28:00 UTC / 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT STALE · regime 2026-12-01 04:34:26 UTC / 12:34:26 SGT OK
 
 ## FLAGS
 - OnChainLab MVRV excluded — stale (2026-10-16)
 - Adjusted NVT excluded — see disputed note
 - LTH SOPR — direction only, not comparable
 - Macro (FRED) block is empty in the on-chain source — macro conditions are UNAVAILABLE
+- tactical: STALE — 7.7h old (tolerance 6.0h)
 - Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close
 
 ## 1 CYCLE · on-chain · daily
-- MVRV ratio: 1.140 (as of 2026-11-30)
-- MVRV Z-score: 0.2395 (as of 2026-11-30)
-- SOPR all: 1.0009 (as of 2026-11-30)
-- SOPR STH: 1.0017 (as of 2026-11-30)
-- NVT ratio: 34.21 (as of 2026-11-30)
-- Realized price USD: 52,958.71 (as of 2026-11-30)
-- BTC price USD: 60,369.27 (as of 2026-11-30)
-- Supply in profit BTC: 9.34M (as of 2026-11-30)
-- Supply in loss BTC: 10.78M (as of 2026-11-30)
-- LTH supply BTC (soft): 16.05M (as of 2026-11-30)
-- STH supply BTC (soft): 4.07M (as of 2026-11-30)
-- Supply last active >=1y %: 68.37 (as of 2026-11-30)
+- MVRV ratio: 1.113 (as of 2026-11-30)
+- MVRV Z-score: 0.1935 (as of 2026-11-30)
+- SOPR all: 0.9743 (as of 2026-11-30)
+- SOPR STH: 0.9811 (as of 2026-11-30)
+- NVT ratio: 20.77 (as of 2026-11-30)
+- Realized price USD: 52,895.75 (as of 2026-11-30)
+- BTC price USD: 58,882.61 (as of 2026-11-30)
+- Supply in profit BTC: 8.91M (as of 2026-11-30)
+- Supply in loss BTC: 11.21M (as of 2026-11-30)
+- LTH supply BTC (soft): 16.03M (as of 2026-11-30)
+- STH supply BTC (soft): 4.09M (as of 2026-11-30)
+- Supply last active >=1y %: 68.34 (as of 2026-11-30)
 - Supply last active >=5y %: 34.03 (as of 2026-11-30)
-- Hashrate EH/s: 938.31 (as of 2026-11-30)
-- Median fee sat/vB: 0.1214 (as of 2026-11-30)
-- Active addresses (tx): 569,592 (as of 2026-11-30)
-- Block fees USD: 178,959 (as of 2026-11-30)
-- SMA50: 72,847.58
-- SMA200: 71,502.47
-- Mayer multiple: 0.8443
-- RSI14: 31.20
-- Realized vol 30d %: 47.57
-- Drawdown from ATH %: -51.60
-- OKX swap: funding 0.0046%/8h (APR 5.01%) · OI $1.92B (31,872 BTC) · basis -0.053%
-- Deribit perp: funding 0.0000%/8h · OI $827.79M · basis +0.014%
-- Mempool: fees fastest/30m/1h/economy = 1/1/1/1 sat/vB · tx 69413 · vsize 32.1 MvB
-- Difficulty: -10.91% retarget estimate (1626 blocks left)
-- HODL waves: < 1 day 0.33% · 1 day - 1 week 2.38% · 1 week - 1 month 5.45% · 1 - 3 months 7.27% · 3 - 6 months 5.91% · 6 months - 1 year 10.28% · 1 - 2 years 19.07% · 2 - 3 years 7.10% · 3 - 5 years 8.17% · 5 - 7 years 7.63% · 7 - 10 years 8.45% · > 10 years 17.95%
+- Hashrate EH/s: 830.86 (as of 2026-11-30)
+- Median fee sat/vB: 1.3753 (as of 2026-11-30)
+- Active addresses (tx): 654,040 (as of 2026-11-30)
+- Block fees USD: 167,317 (as of 2026-11-30)
+- SMA50: 72,817.85
+- SMA200: 71,495.04
+- Mayer multiple: 0.8236
+- RSI14: 27.18
+- Realized vol 30d %: 47.38
+- Drawdown from ATH %: -52.79
+- OKX swap: funding 0.0027%/8h (APR 2.97%) · OI $1.98B (33,886 BTC) · basis -0.044%
+- Deribit perp: funding -0.0003%/8h · OI $839.93M · basis -0.040%
+- Mempool: fees fastest/30m/1h/economy = 1/1/1/1 sat/vB · tx 85028 · vsize 35.8 MvB
+- Difficulty: -9.38% retarget estimate (1555 blocks left)
+- HODL waves: < 1 day 1.06% · 1 day - 1 week 2.03% · 1 week - 1 month 5.34% · 1 - 3 months 7.12% · 3 - 6 months 5.90% · 6 months - 1 year 10.20% · 1 - 2 years 19.05% · 2 - 3 years 7.09% · 3 - 5 years 8.17% · 5 - 7 years 7.63% · 7 - 10 years 8.45% · > 10 years 17.95%
 
-## 2 TACTICAL · Metric33 · 4H
-- Spot: Binance 59,700.00 · Coinbase 59,614.16 · OKX 59,699.90
+## 2 TACTICAL · Metric33 · 4H  [STALE]
+- Spot: Binance 59,612.76 · Coinbase 59,539.46 · OKX 59,616.20
 - Closed 1D close: 60,013.02
-- ATR 1D/4H/1H: 2,874.78 / 1,009.14 / 503.79
+- ATR 1D/4H/1H: 2,874.78 / 1,043.55 / 576.91
 - 30d POCs: 60,125.99 / 64,904.75 · VWAP30d 66,312.43
-- Sweeps: resistance sweep 59,647-60,623
+- Sweeps: support sweep 58,535-59,335
 - SMA200 71,668.84 · SMA30 68,086.23
 - 4H structure: DOWNTREND (LH/LL)
-- 4H BOS: down=False up=False
-- ADX 1D/4H: 49.8 / 17.6 · RSI14 1D/4H: 29.3 / 46.9
-- CVD 30d: spot -3,646 BTC · futures -41,858 BTC
-- Realized vol 30d 46.02% (p75.1) · DVOL 52.71% (p97.9) · variance premium 6.69
+- 4H BOS: down=True up=False
+- ADX 1D/4H: 49.8 / 19.6 · RSI14 1D/4H: 29.3 / 35.1
+- CVD 30d: spot -3,646 BTC · futures -42,958 BTC
+- Realized vol 30d 46.02% (p75.1) · DVOL 52.31% (p96.7) · variance premium 6.29
 - funding 8h, Binance · UNAVAILABLE
-- funding, market avg · +0.0044% (24h ago +0.0006%)
+- funding, market avg · +0.0059% (24h ago +0.0073%)
 - funding per venue · 2 venues · lowest Deribit · highest OKX
 - OI Binance · UNAVAILABLE
-- OI BTC venues / all perps · BTC 1-venue $1.9B · all-crypto perps $271.2B (+7.59% 24h, CMC)
-- liquidations 24h · $312.9M (longs $110.0M / 35% · shorts $202.8M · 24h +78.0%)
+- OI BTC venues / all perps · BTC 1-venue $2.0B · all-crypto perps $286.7B (+13.74% 24h, CMC)
+- liquidations 24h · $296.5M (longs $142.7M / 48% · shorts $153.8M · 24h -14.7%)
 - ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M
-- Coinbase premium · $-85.84 (-14.38 bps)
+- Coinbase premium · $-73.30 (-12.30 bps)
 - taker buy ratio · 50.19% of last closed 1D (net +69 BTC, BINANCE SPOT)
-- 4H OI change · +122 BTC (+0.38%) · 24h -948 BTC (OKX fallback)
+- 4H OI change · -322 BTC (-0.94%) · 24h +2320 BTC (OKX fallback)
 
 ## 3 REGIME · swing hub · 4H
-- Binance spot/perp: $58,985.97 / $58,950.30
-- Coinbase premium: -82.3$ (-0.140%, Z=-0.01)
-- CVD 4h/24h: 4h:-304.3/-956.9 | 24h:+326.1/-2052.1 BTC
-- L2 depth / OBI: 1%:0.94x · 2%:1.65x · Spr:0.0017bps · OBI:-3.0%
-- Cross-exchange OI & funding: 169,022 BTC ($9.94B) · F:+0.0031% [BN+BYB+OKX 3/3]
-- Funding 8h/ann/90d pct: +0.0036% (+4.0%/yr) · 90D Pct:58.9%
-- Options IV & 25d skew: F:52.9% · B:46.5% · 25dSk:+7.2%
-- US spot ETF flow: 1D:+$0 | 3D:-$842.0M | 5D:-$1.64B
-- Exchange netflow 24h: Net:-1,345.3 BTC (-$80.3M) | In:8,580 Out:9,926
-- Stablecoin net issuance: 7D:-0.76B · 30D:-9.27B
+- Binance spot/perp: $60,605.79 / $60,583.00
+- Coinbase premium: -78.3$ (-0.129%, Z=+0.59)
+- CVD 4h/24h: 4h:+1542.1/+804.6 | 24h:+1233.1/-1199.5 BTC
+- L2 depth / OBI: 1%:0.50x · 2%:0.58x · Spr:0.0017bps · OBI:-33.1%
+- Cross-exchange OI & funding: 172,462 BTC ($10.42B) · F:+0.0085% [BN+BYB+OKX 3/3]
+- Funding 8h/ann/90d pct: +0.0096% (+10.5%/yr) · 90D Pct:5.2%
+- Options IV & 25d skew: F:50.0% · B:45.5% · 25dSk:+7.5%
+- US spot ETF flow: 1D:-$13.5M | 3D:-$855.5M | 5D:-$1.66B
+- Exchange netflow 24h: Net:+9,207.3 BTC (+$548.6M) | In:29,874 Out:20,667
+- Stablecoin net issuance: 7D:-1.56B · 30D:-9.00B
 - Macro event caution: CLEAR (>24h / NONE)
-- Closed 4H structure: MIXED (HH/LL)
+- Closed 4H structure: DOWNTREND (LH/LL)
 
 ## COMPARABILITY
-- Spot price: CONFLICT — spread 2.35% · Binance 59,700.00 · Coinbase 59,614.16 · OKX 59,699.90 · Binance(regime) 58,985.97 · on-chain 60,369.27
-- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:+$0 | 3D:-$842.0M | 5D:-$1.64B]
+- Spot price: CONFLICT — spread 2.93% · Binance 59,612.76 · Coinbase 59,539.46 · OKX 59,616.20 · Binance(regime) 60,605.79 · on-chain 58,882.61
+- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$13.5M | 3D:-$855.5M | 5D:-$1.66B]
 - Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average.
