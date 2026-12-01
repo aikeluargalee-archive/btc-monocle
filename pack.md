@@ -1,4 +1,4 @@
-prompt v1.1 · built 2026-12-01 07:41:08 UTC / 15:41:08 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
+prompt v1.1 · built 2026-12-01 10:02:17 UTC / 18:02:17 SGT · DO NOT edit without bumping the version line above; packs from different prompt versions are not comparable.
 
 # Analysis Instructions
 
@@ -18,14 +18,14 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 # PACK · as of 2026-11-30 18:28:00 UTC / 02:28:00 SGT (oldest source) · monocle v1 · COMPLETE
 
 ## SOURCES
-- cycle 2026-11-30 18:28:00 UTC / 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT STALE · regime 2026-12-01 04:34:26 UTC / 12:34:26 SGT OK
+- cycle 2026-11-30 18:28:00 UTC / 02:28:00 SGT OK · tactical 2026-11-30 23:59:59 UTC / 07:59:59 SGT STALE · regime 2026-12-01 09:52:08 UTC / 17:52:08 SGT OK
 
 ## FLAGS
 - OnChainLab MVRV excluded — stale (2026-10-16)
 - Adjusted NVT excluded — see disputed note
 - LTH SOPR — direction only, not comparable
 - Macro (FRED) block is empty in the on-chain source — macro conditions are UNAVAILABLE
-- tactical: STALE — 7.7h old (tolerance 6.0h)
+- tactical: STALE — 10.0h old (tolerance 6.0h)
 - Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close
 
 ## 1 CYCLE · on-chain · daily
@@ -82,20 +82,20 @@ Return exactly sections 1–8 in that order, no preamble, no summary before sect
 - 4H OI change · -322 BTC (-0.94%) · 24h +2320 BTC (OKX fallback)
 
 ## 3 REGIME · swing hub · 4H
-- Binance spot/perp: $60,605.79 / $60,583.00
-- Coinbase premium: -78.3$ (-0.129%, Z=+0.59)
-- CVD 4h/24h: 4h:+1542.1/+804.6 | 24h:+1233.1/-1199.5 BTC
-- L2 depth / OBI: 1%:0.50x · 2%:0.58x · Spr:0.0017bps · OBI:-33.1%
-- Cross-exchange OI & funding: 172,462 BTC ($10.42B) · F:+0.0085% [BN+BYB+OKX 3/3]
-- Funding 8h/ann/90d pct: +0.0096% (+10.5%/yr) · 90D Pct:5.2%
-- Options IV & 25d skew: F:50.0% · B:45.5% · 25dSk:+7.5%
-- US spot ETF flow: 1D:-$13.5M | 3D:-$855.5M | 5D:-$1.66B
+- Binance spot/perp: $61,126.83 / $61,095.00
+- Coinbase premium: -55.4$ (-0.091%, Z=+1.44)
+- CVD 4h/24h: 4h:+35.3/+1947.0 | 24h:+1367.1/+1069.3 BTC
+- L2 depth / OBI: 1%:0.61x · 2%:0.54x · Spr:0.0016bps · OBI:-23.8%
+- Cross-exchange OI & funding: 173,373 BTC ($10.59B) · F:+0.0092% [BN+BYB+OKX 3/3]
+- Funding 8h/ann/90d pct: +0.0099% (+10.8%/yr) · 90D Pct:68.1%
+- Options IV & 25d skew: F:47.7% · B:44.5% · 25dSk:+6.4%
+- US spot ETF flow: 1D:-$423.5M | 3D:-$1.27B | 5D:-$2.07B
 - Exchange netflow 24h: Net:+9,207.3 BTC (+$548.6M) | In:29,874 Out:20,667
-- Stablecoin net issuance: 7D:-1.56B · 30D:-9.00B
+- Stablecoin net issuance: 7D:-1.67B · 30D:-9.11B
 - Macro event caution: CLEAR (>24h / NONE)
 - Closed 4H structure: DOWNTREND (LH/LL)
 
 ## COMPARABILITY
-- Spot price: CONFLICT — spread 2.93% · Binance 59,612.76 · Coinbase 59,539.46 · OKX 59,616.20 · Binance(regime) 60,605.79 · on-chain 58,882.61
-- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$13.5M | 3D:-$855.5M | 5D:-$1.66B]
+- Spot price: CONFLICT — spread 3.81% · Binance 59,612.76 · Coinbase 59,539.46 · OKX 59,616.20 · Binance(regime) 61,126.83 · on-chain 58,882.61
+- ETF flow: NOT COMPARABLE — Metric33 [ETF netflow · 1D $-389M · 5D $-1645M · 20D $-5107M] vs swing [1D:-$423.5M | 3D:-$1.27B | 5D:-$2.07B]
 - Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average.
