@@ -5,7 +5,7 @@
     {
       "id": "cycle",
       "stamp": "2026-12-01",
-      "age_h": 13.64693132138889,
+      "age_h": 15.253853521388889,
       "status": "OK",
       "lines": [
         "- MVRV ratio: 1.146 (as of 2026-12-01)",
@@ -41,7 +41,7 @@
     {
       "id": "tactical",
       "stamp": "2026-12-01T15:50:44Z",
-      "age_h": 12.251375766944445,
+      "age_h": 13.858297966944445,
       "status": "STALE",
       "lines": [
         "- Spot: Binance 60,826.61 · Coinbase 60,768.41 · OKX 60,832.40",
@@ -72,7 +72,7 @@
     {
       "id": "regime",
       "stamp": "2026-12-02 03:57:16 UTC",
-      "age_h": 0.14248687861111112,
+      "age_h": 1.749409078888889,
       "status": "OK",
       "lines": [
         "- artifact stamps: hub 2026-12-02 03:57:16 UTC · dd 2026-12-02 03:57:16 UTC",
@@ -109,7 +109,7 @@
     "- LTH SOPR — direction only, not comparable",
     "- SOURCE_DRIFT — tactical is 12.1h behind regime (2026-12-01 15:50:44 UTC / 2026-12-01 23:50:44 SGT vs 2026-12-02 03:57:16 UTC / 2026-12-02 11:57:16 SGT). Cross-section comparisons over 1h are void; read structure from the newer feed only.",
     "- Macro (FRED) in the on-chain source is empty — macro above is read from the swing hub instead",
-    "- tactical: STALE — 12.3h old (tolerance 6.0h)",
+    "- tactical: STALE — 13.9h old (tolerance 6.0h)",
     "- Daily series are provisional until 00:00 UTC; a pack built mid-day is not a settled close"
   ],
   "comparability": [
@@ -119,5 +119,5 @@
     "- Funding: NOT COMPARABLE — cycle quotes 8h % per venue; Metric33 quotes market-average and venue spread; swing quotes 8H% with annualised and 90D percentile. Do not average."
   ],
   "prompt_version": "prompt v1.2",
-  "built": "2026-12-02 04:05:48 UTC / 2026-12-02 12:05:48 SGT"
+  "built": "2026-12-02 05:42:13 UTC / 2026-12-02 13:42:13 SGT"
 }
